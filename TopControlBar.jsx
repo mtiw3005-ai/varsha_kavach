@@ -1,0 +1,7 @@
+import { Building2, Users, Zap, Menu, Moon, Sun, MapPin } from 'lucide-react';
+export default function TopControlBar({hi, setHi, citizen, setCitizen, light, setLight, storm, setStorm, menu}) {
+  return <header className="topbar"><button className="icon-btn menu-trigger" onClick={menu} aria-label="Open navigation"><Menu size={21}/></button>
+    <div className="top-location"><MapPin size={15}/><span>{hi?'जबलपुर, मध्य प्रदेश':'Jabalpur, Madhya Pradesh'}</span></div>
+    <div className="top-controls"><div className="segmented" aria-label="Persona"><button title="JMC Command Center" aria-pressed={!citizen} onClick={()=>setCitizen(false)}><Building2 size={14}/><span>{hi?'जेएमसी कमांड':'JMC Command'}</span></button><button title="Citizen App View" aria-pressed={citizen} onClick={()=>setCitizen(true)}><Users size={14}/><span>{hi?'नागरिक':'Citizen View'}</span></button></div>
+    <button className="icon-btn lang" onClick={()=>setHi(!hi)} title="Change language" aria-label="Change language" aria-pressed={hi}>अ / A</button><button className="icon-btn" onClick={()=>setLight(!light)} title="Toggle light mode" aria-label="Toggle light mode" aria-pressed={light}>{light?<Moon size={16}/>:<Sun size={17}/>}</button><button className={'btn storm-btn '+(storm?'on':'')} onClick={()=>setStorm(!storm)} aria-pressed={storm}><Zap size={14}/><span>{hi?'लो-डेटा':'Storm Mode'}</span></button></div></header>;
+}
